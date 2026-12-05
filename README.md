@@ -1,8 +1,8 @@
 # Creature Voices · 声
 
-An installable reader app from Computational Classnotes, modelled on Han Kitab and Fugue Blade, about how CCN trained Mochi and Onigiri's voices on a small open model on a Mac mini:
+An installable reader app from Computational Classnotes, modelled on Han Kitab and Fugue Blade, about how CCN trained Mochi and Onigiri's voices on an open model of 5.1 billion parameters on a Mac mini:
 
-1. **The paper**, *Two voices on a small open model*: the system, the data, training on Apple silicon, the scorecard, the identity switch, and what is still missing.
+1. **The paper**, *Two voices on an open model*: the system, the data, training on Apple silicon, the scorecard, the identity switch, and what is still missing.
 2. **Build reports** for the three training runs (4 and 5 December 2026): timings, throughput, loss curves, scorecards, and a GPU profile of the last run's settings.
 3. **String diagrams** of the pipeline, an adapted layer, answering a newcomer, and the three set-ups compared, in the notation of CCN String Diagrams.
 
