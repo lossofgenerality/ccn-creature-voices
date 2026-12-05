@@ -84,6 +84,7 @@ table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
 .kv b{display:block;font:600 22px var(--serif)} .kv span{font:12.5px var(--sans);color:var(--muted)}
 .legend{font:12.5px var(--sans);color:var(--muted);display:flex;gap:14px;justify-content:center;margin-top:4px}
 .legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+iframe.tool{width:100%;height:min(820px,85vh);border:1px solid var(--line);border-radius:10px;background:#fff;margin:6px 0 22px}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
 .dgrid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
 .dgrid img{width:100%;background:#fff;border-radius:6px}
@@ -111,7 +112,7 @@ a{color:var(--accent2)}
   <div class="shelves">
     <div class="shelf" data-go="paper"><div class="cover ja">声の二匹</div><div><h3>Two voices on a small open model</h3><span class="pill">Paper</span><span class="pill">5 Dec 2026</span><p class="muted">The whole study: system, data, training on Apple silicon, the scorecard, the identity switch, and what is still missing.</p></div></div>
     <div class="shelf" data-go="reports"><div class="cover num"><b>3</b><span>training runs</span></div><div><h3>Build reports</h3><span class="pill">Runs 1–3</span><span class="pill">GPU profile</span><p class="muted">Every measurement: timings, throughput, loss curves, the scorecards, and the M4 GPU's own counters.</p></div></div>
-    <div class="shelf" data-go="diagrams"><div class="cover"><img src="diagrams/answer.svg" alt="String diagram of answering a newcomer"></div><div><h3>String diagrams</h3><span class="pill">4 diagrams</span><p class="muted">The pipeline, an adapted layer, answering a newcomer, and the three set-ups, in the notation of CCN String Diagrams.</p></div></div>
+    <div class="shelf" data-go="diagrams"><div class="cover"><img src="diagrams/answer.svg" alt="String diagram of answering a newcomer"></div><div><h3>String diagrams</h3><span class="pill">Interactive tools</span><span class="pill">4 diagrams</span><p class="muted">The live CCN String Diagrams and CCN Net Diagrams editors, and the four diagrams of the paper.</p></div></div>
   </div>
 </section>
 
@@ -130,6 +131,13 @@ a{color:var(--accent2)}
 <section class="view" id="v-diagrams">
   <h1>String diagrams</h1>
   <p class="muted">Boxes are processes and strings are what flows between them; strings side by side are taken together. Read each diagram from bottom to top, as in Turaev and Virelizier (2017, §2.1) and <a href="https://lossofgenerality.github.io/ccn-string-diagrams/">CCN String Diagrams</a>.</p>
+  <h2>The interactive tool: CCN String Diagrams</h2>
+  <p class="muted">The live editor, the same copy as at <a href="https://lossofgenerality.github.io/ccn-string-diagrams/">lossofgenerality.github.io/ccn-string-diagrams</a>. Draw boxes and strings, zoom, pan, simplify, and export SVG. <a href="https://lossofgenerality.github.io/ccn-string-diagrams/string-diagram-editor.html" target="_blank" rel="noopener">Open it in its own tab</a> for the full screen.</p>
+  <iframe class="tool" src="https://lossofgenerality.github.io/ccn-string-diagrams/string-diagram-editor.html" title="CCN String Diagrams editor" loading="lazy"></iframe>
+  <h2>The interactive tool: CCN Net Diagrams</h2>
+  <p class="muted">The editor CCN uses for its other neural nets (SubjectNet, the TensorNets transformers): draw a net, count its weights, and write the code that trains it. <a href="https://lossofgenerality.github.io/ccn-nets/editor/net-diagram-editor.html" target="_blank" rel="noopener">Open it in its own tab</a>.</p>
+  <iframe class="tool" src="https://lossofgenerality.github.io/ccn-nets/editor/net-diagram-editor.html" title="CCN Net Diagrams editor" loading="lazy"></iframe>
+  <h2>The diagrams of the paper</h2>
   <div class="dgrid">
     <figure><img src="diagrams/pipeline.svg" alt="Pipeline"><figcaption>1. From the team's text to a voice and a scorecard.</figcaption></figure>
     <figure><img src="diagrams/lora.svg" alt="LoRA layer"><figcaption>2. One adapted projection: <i>h</i> = <i>W</i><sub>0</sub><i>x</i> + <i>BAx</i>.</figcaption></figure>
