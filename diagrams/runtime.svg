@@ -54,7 +54,7 @@
 <text x="560" y="447" text-anchor="start" class="l">temperature 0.7 · at most 120 tokens · thinking off</text>
 <text x="560" y="462" text-anchor="start" class="l">adapter scales: this creature 1, the other 0</text>
 <rect x="250" y="476" width="600" height="150" rx="10" fill="#f2eefc" stroke="#5a3fa0" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="550.0" y="498" text-anchor="middle" class="t">Local model server  (serve.sh, 127.0.0.1:8080; not yet set up on the Mac)</text>
+<text x="550.0" y="498" text-anchor="middle" class="t">Local model server on the same machine  (serve.sh; not yet tried with this base model)</text>
 <rect x="280" y="512" width="260" height="96" rx="10" fill="#ffffff" stroke="#5a3fa0" stroke-width="1.6"/>
 <text x="410.0" y="534" text-anchor="middle" class="t">Gemma 4 E2B, frozen</text>
 <text x="410.0" y="554" text-anchor="middle" class="s">5.1 B parameters (2.3 B effective)</text>
