@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="The three set-ups compared">
+<title>The three set-ups compared</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="150.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="150.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">q</text>
+<line x1="150.0" y1="440" x2="150.0" y2="300" stroke="#1d1b16" stroke-width="2.6"/>
+<rect x="40" y="240" width="220" height="60" rx="7" fill="#f6f4ee" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="150.0" y="268.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">G</text>
+<text x="150.0" y="287.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">base model alone</text>
+<line x1="150" y1="240" x2="150" y2="120" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="150" cy="120" r="5" fill="#1d1b16"/>
+<text x="150" y="106" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">r</text>
+<text x="150" y="70" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="normal" font-size="17" fill="#A6271B">plain</text>
+<circle cx="398.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="398.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">k</text>
+<path d="M398.0,440 C398.0,370.0 413.6,370.0 413.6,300" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="450.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="450.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">m</text>
+<line x1="450.0" y1="440" x2="450.0" y2="300" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="502.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="502.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">q</text>
+<path d="M502.0,440 C502.0,370.0 486.4,370.0 486.4,300" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<rect x="340" y="240" width="220" height="60" rx="7" fill="#f6f4ee" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="450.0" y="268.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">G</text>
+<text x="450.0" y="287.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">base + card + memory</text>
+<line x1="450" y1="240" x2="450" y2="120" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="450" cy="120" r="5" fill="#1d1b16"/>
+<text x="450" y="106" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">r</text>
+<text x="450" y="70" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="normal" font-size="17" fill="#A6271B">card</text>
+<circle cx="672.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="672.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">k</text>
+<path d="M672.0,440 C672.0,370.0 695.4,370.0 695.4,300" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="724.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="724.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">m</text>
+<path d="M724.0,440 C724.0,370.0 731.8,370.0 731.8,300" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="776.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="776.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">q</text>
+<path d="M776.0,440 C776.0,370.0 768.2,370.0 768.2,300" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="828.0" cy="440" r="5" fill="#1d1b16"/>
+<text x="828.0" y="466" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">Δ<tspan baseline-shift='sub' font-size='14'>c</tspan></text>
+<path d="M828.0,440 C828.0,370.0 804.6,370.0 804.6,300" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<rect x="640" y="240" width="220" height="60" rx="7" fill="#f6f4ee" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="750.0" y="268.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">G</text>
+<text x="750.0" y="287.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">base + card + memory + voice</text>
+<line x1="750" y1="240" x2="750" y2="120" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="750" cy="120" r="5" fill="#1d1b16"/>
+<text x="750" y="106" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">r</text>
+<text x="750" y="70" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="normal" font-size="17" fill="#A6271B">voice</text>
+</svg>

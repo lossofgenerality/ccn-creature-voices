@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" width="560" height="640" role="img" aria-label="One adapted layer: h = W0 x + B A x">
+<title>One adapted layer: h = W0 x + B A x</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<circle cx="280" cy="580" r="5" fill="#1d1b16"/>
+<text x="280" y="606" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">x</text>
+<text x="300" y="586" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">d numbers in</text>
+<rect x="200" y="500" width="160" height="46" rx="7" fill="#ffffff" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="280.0" y="530.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">copy</text>
+<line x1="280" y1="580" x2="280" y2="546" stroke="#1d1b16" stroke-width="2.6"/>
+<path d="M240,500 C240,450.0 150,450.0 150,400" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<path d="M320,500 C320,475.0 410,475.0 410,450" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<rect x="70" y="340" width="160" height="60" rx="7" fill="#f6f4ee" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="150.0" y="368.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">W<tspan baseline-shift='sub' font-size='15'>0</tspan></text>
+<text x="150.0" y="387.0" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">frozen</text>
+<rect x="350" y="400" width="120" height="50" rx="7" fill="#ffffff" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="410.0" y="432.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">A</text>
+<line x1="410" y1="400" x2="410" y2="330" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="424" y="372" text-anchor="start" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">ℝ<tspan baseline-shift='super' font-size='13'>16</tspan></text>
+<rect x="350" y="280" width="120" height="50" rx="7" fill="#ffffff" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="410.0" y="312.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">B</text>
+<text x="480" y="430" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">trained</text>
+<text x="480" y="310" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">trained</text>
+<path d="M150,340 C150,270.0 240,270.0 240,200" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<path d="M410,280 C410,240.0 320,240.0 320,200" fill="none" stroke="#1d1b16" stroke-width="2.6"/>
+<rect x="200" y="154" width="160" height="46" rx="7" fill="#ffffff" stroke="#1d1b16" stroke-width="2.6"/>
+<text x="280.0" y="184.0" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="21" fill="#1d1b16">+</text>
+<line x1="280" y1="154" x2="280" y2="80" stroke="#1d1b16" stroke-width="2.6"/>
+<circle cx="280" cy="80" r="5" fill="#1d1b16"/>
+<text x="280" y="66" text-anchor="middle" font-family="'STIX Two Math','Cambria Math','Latin Modern Math','STIX Two Text','Times New Roman',serif" font-style="italic" font-size="20" fill="#2d4a7a">h</text>
+<text x="300" y="86" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">d′ numbers out</text>
+<text x="20" y="30" text-anchor="start" font-family="Inter,system-ui,sans-serif" font-size="12.5" fill="#6b665a">Every q, k, v, o, gate, up and down projection of the language model gets its own A and B.</text>
+</svg>

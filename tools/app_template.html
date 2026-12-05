@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Creature Voices · 声</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B1A17">
+<meta name="description" content="Creature Voices: how CCN trained Mochi and Onigiri's voices on a small open model on a Mac mini, and made them say they are AI. The paper, the build reports and the string diagrams. Computational Classnotes.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Creature Voices">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Noto+Serif+JP:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F3EFE6; --surface:#FFFCF5; --fg:#1B1A17; --muted:#6A655B; --line:#DCD4C4;
+  --accent:#A6271B; --accent2:#2F4A5C; --soft:#EFE6D6; --ink:#1B1A17;
+  --mochi:#C98A2E; --onigiri:#2F6B5A; --grid:#E4DCCB;
+  --ja:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --serif:"Crimson Pro","Noto Serif JP",Georgia,serif; --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#121110; --surface:#1B1A18; --fg:#ECE7DD; --muted:#A39D91; --line:#33302B; --accent:#E06A55; --accent2:#8DB3CC; --soft:#24221F;
+  --mochi:#E0A750; --onigiri:#5FAE96; --grid:#2C2925; } }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans)}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header.top{position:sticky;top:0;z-index:20;background:var(--ink);color:#F3EFE6;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.3px}
+.brand .seal{width:34px;height:34px;border-radius:6px;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--ja);font-size:20px}
+.brand small{display:block;font-weight:400;opacity:.75;font-size:12px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav.tabs button{background:transparent;border:0;color:#F3EFE6;opacity:.75;font:500 14px var(--sans);padding:8px 12px;border-radius:8px;cursor:pointer}
+nav.tabs button.on{opacity:1;background:rgba(255,255,255,.12)}
+#installBtn{display:none;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:600 13px var(--sans);cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}
+section.view{display:none} section.view.on{display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:.2em 0 .4em}
+h1{font-size:34px} h2{font-size:26px} h3{font-size:20px}
+p{line-height:1.55}
+.muted{color:var(--muted)} .small{font-size:13px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:14px}
+.shelf{cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
+.shelf:hover{transform:translateY(-2px)}
+.shelf .cover{height:240px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;border:1px solid var(--line)}
+.shelf .cover img{max-width:92%;max-height:92%}
+.shelf .cover.ja{background:var(--soft);font-family:var(--ja);font-size:72px;color:var(--accent);writing-mode:vertical-rl;letter-spacing:.2em}
+.shelf .cover.num{background:var(--soft);font-family:var(--serif);color:var(--accent);flex-direction:column;display:flex;justify-content:center;align-items:center}
+.shelf .cover.num b{font-size:64px;line-height:1} .shelf .cover.num span{font:500 13px var(--sans);color:var(--muted);margin-top:8px}
+.pill{display:inline-block;font:500 12px var(--sans);padding:3px 8px;border-radius:99px;background:var(--soft);color:var(--muted);margin-right:6px}
+/* paper */
+.paper{max-width:780px;margin:0 auto;font-family:var(--serif);font-size:19px;line-height:1.6}
+.paper p{line-height:1.6}
+.paper h1{font-size:38px;line-height:1.15;margin-top:10px}
+.paper h2{font-size:24px;margin-top:1.6em}
+.paper .subtitle{font-size:21px;color:var(--muted);font-style:italic;margin-top:0}
+.paper .authors{font:500 15px var(--sans);margin-bottom:0}
+.paper .pdate{font:13px var(--sans);color:var(--muted);margin-top:4px}
+.paper .abstract{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 20px;margin:18px 0}
+.paper code{font-size:15px;background:var(--soft);padding:1px 4px;border-radius:4px}
+.paper figure{margin:22px 0;text-align:center}
+.paper figure img{max-width:100%;max-height:640px;background:#fff;border-radius:8px;border:1px solid var(--line)}
+figcaption,.cap{font:13.5px/1.45 var(--sans);color:var(--muted);margin-top:6px;text-align:left}
+table.t{border-collapse:collapse;width:100%;font:14px var(--sans);margin:12px 0}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{font-weight:600;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.refs li{font-size:16px;margin-bottom:6px}
+.chart{width:100%;overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.chart text{font-family:var(--sans);fill:var(--muted);font-size:11px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.toolbar button,.seg button{background:var(--surface);border:1px solid var(--line);padding:7px 12px;font:500 13px var(--sans);color:var(--fg);cursor:pointer;border-radius:9px}
+.seg{display:inline-flex;gap:0}
+.seg button{border-radius:0} .seg button:first-child{border-radius:9px 0 0 9px} .seg button:last-child{border-radius:0 9px 9px 0}
+.seg button.on{background:var(--ink);color:#F3EFE6;border-color:var(--ink)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.kv div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv b{display:block;font:600 22px var(--serif)} .kv span{font:12.5px var(--sans);color:var(--muted)}
+.legend{font:12.5px var(--sans);color:var(--muted);display:flex;gap:14px;justify-content:center;margin-top:4px}
+.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.dgrid figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.dgrid img{width:100%;background:#fff;border-radius:6px}
+footer{max-width:1100px;margin:0 auto;padding:20px 16px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+a{color:var(--accent2)}
+@media print{header.top,footer,.toolbar{display:none} section.view{display:none!important} #v-paper{display:block!important} body{background:#fff;color:#000} .paper{font-size:12pt}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="seal">声</div><div>Creature Voices · 声<small>Computational Classnotes</small></div></div>
+  <nav class="tabs" id="tabs">
+    <button data-v="library" class="on">Library</button>
+    <button data-v="paper">Paper</button>
+    <button data-v="reports">Build reports</button>
+    <button data-v="diagrams">Diagrams</button>
+    <button data-v="about">About</button>
+  </nav>
+  <button id="installBtn">Install</button>
+</header>
+<main>
+<section class="view on" id="v-library">
+  <h1>Library</h1>
+  <p class="muted">How CCN gave Mochi and Onigiri voices of their own on a small open model, trained on a Mac mini from lines the team wrote, and taught them to say honestly that they are AI.</p>
+  <div class="shelves">
+    <div class="shelf" data-go="paper"><div class="cover ja">声の二匹</div><div><h3>Two voices on a small open model</h3><span class="pill">Paper</span><span class="pill">5 Dec 2026</span><p class="muted">The whole study: system, data, training on Apple silicon, the scorecard, the identity switch, and what is still missing.</p></div></div>
+    <div class="shelf" data-go="reports"><div class="cover num"><b>3</b><span>training runs</span></div><div><h3>Build reports</h3><span class="pill">Runs 1–3</span><span class="pill">GPU profile</span><p class="muted">Every measurement: timings, throughput, loss curves, the scorecards, and the M4 GPU's own counters.</p></div></div>
+    <div class="shelf" data-go="diagrams"><div class="cover"><img src="diagrams/answer.svg" alt="String diagram of answering a newcomer"></div><div><h3>String diagrams</h3><span class="pill">4 diagrams</span><p class="muted">The pipeline, an adapted layer, answering a newcomer, and the three set-ups, in the notation of CCN String Diagrams.</p></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-paper">
+  <div class="toolbar"><button onclick="window.print()">Print or save as PDF</button></div>
+  __PAPER__
+</section>
+
+<section class="view" id="v-reports">
+  <h1>Build reports</h1>
+  <p class="muted">Measured on a Mac mini (Apple M4, 24 GB), training on the GPU through PyTorch's Metal backend. Times are UTC, which is Dublin time in winter. The team's text is not shown; only counts and measurements.</p>
+  <div class="seg" id="runSeg"></div>
+  <div id="report"></div>
+</section>
+
+<section class="view" id="v-diagrams">
+  <h1>String diagrams</h1>
+  <p class="muted">Boxes are processes and strings are what flows between them; strings side by side are taken together. Read each diagram from bottom to top, as in Turaev and Virelizier (2017, §2.1) and <a href="https://lossofgenerality.github.io/ccn-string-diagrams/">CCN String Diagrams</a>.</p>
+  <div class="dgrid">
+    <figure><img src="diagrams/pipeline.svg" alt="Pipeline"><figcaption>1. From the team's text to a voice and a scorecard.</figcaption></figure>
+    <figure><img src="diagrams/lora.svg" alt="LoRA layer"><figcaption>2. One adapted projection: <i>h</i> = <i>W</i><sub>0</sub><i>x</i> + <i>BAx</i>.</figcaption></figure>
+    <figure><img src="diagrams/answer.svg" alt="Answering a newcomer"><figcaption>3. Answering a newcomer, with the identity switch σ.</figcaption></figure>
+    <figure><img src="diagrams/setups.svg" alt="Three set-ups"><figcaption>4. The three set-ups the scorecard compares.</figcaption></figure>
+  </div>
+</section>
+
+<section class="view" id="v-about">
+  <h1>About</h1>
+  <div class="card">
+  <p>Creature Voices is a reader app from Computational Classnotes, modelled on Han Kitab and Fugue Blade. Install it from your browser's menu (or the Install button) to read it offline.</p>
+  <p><b>Rules of the work.</b> The creatures' training text is written by CCN's team and is never Claude-written; it is not published here. Data and trained weights stay on CCN's own machine. A creature sincerely asked whether it is an AI says so.</p>
+  <p><b>Code.</b> <code>lossofgenerality/ccn-discourse</code>, branch <code>claude/project-thread-l6slu8</code>, folder <code>playground/constructs/</code>, with the full record in <code>training-production-notes.md</code>.</p>
+  <p><b>Software.</b> Gemma 4 E2B (Google DeepMind, Apache 2.0); PyTorch (BSD-3); Transformers, PEFT and Accelerate (Hugging Face, Apache 2.0); the training script ports resurrection-portal's <code>train_sft.py</code> (Kelly Spear, MIT).</p>
+  <p><b>Rights.</b> © Computational Classnotes · CC BY-NC-SA 4.0. The paper and app text were drafted with Claude and are not to be used as model training data.</p>
+  <p class="small">Last updated: __UPDATED__</p>
+  </div>
+</section>
+</main>
+<footer>Creature Voices · Computational Classnotes · CC BY-NC-SA 4.0 · updated __UPDATED__</footer>
+
+<script>
+const RUNS = __RUNS__;
+const PROFILE = __PROFILE__;
+const $ = (s, r = document) => r.querySelector(s);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const NS = 'http://www.w3.org/2000/svg';
+
+/* tabs */
+function show(v) {
+  document.querySelectorAll('section.view').forEach((s) => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('#tabs button').forEach((b) => b.onclick = () => show(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach((s) => s.onclick = () => show(s.dataset.go));
+
+/* a small line/dot chart in SVG */
+function chart(series, o = {}) {
+  const W = o.w || 860, H = o.h || 280, L = 46, R = o.right ? 46 : 14, T = 14, B = 34;
+  const xs = series.flatMap((s) => s.pts.map((p) => p[0])), ys = series.filter((s) => !s.axis2).flatMap((s) => s.pts.map((p) => p[1]));
+  const x0 = o.xmin ?? Math.min(...xs), x1 = o.xmax ?? Math.max(...xs), y0 = o.ymin ?? 0, y1 = o.ymax ?? Math.max(...ys) * 1.05;
+  const y2max = o.y2max || 1;
+  const X = (v) => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B), Y2 = (v) => T + (1 - v / y2max) * (H - T - B);
+  let s = `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}">`;
+  const ticks = o.yticks || 5;
+  for (let i = 0; i <= ticks; i++) { const v = y0 + (y1 - y0) * i / ticks, y = Y(v);
+    s += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${css('--grid')}"/><text x="${L - 6}" y="${y + 4}" text-anchor="end">${+v.toFixed(o.ydec ?? 1)}</text>`; }
+  if (o.right) for (let i = 0; i <= 4; i++) { const v = y2max * i / 4; s += `<text x="${W - R + 6}" y="${Y2(v) + 4}">${+v.toFixed(0)}</text>`; }
+  for (let i = 0; i <= 6; i++) { const v = x0 + (x1 - x0) * i / 6; s += `<text x="${X(v)}" y="${H - B + 16}" text-anchor="middle">${Math.round(v)}</text>`; }
+  if (o.xlabel) s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">${o.xlabel}</text>`;
+  if (o.ylabel) s += `<text x="12" y="${T + 6}">${o.ylabel}</text>`;
+  if (o.y2label) s += `<text x="${W - 6}" y="${T + 6}" text-anchor="end">${o.y2label}</text>`;
+  for (const se of series) {
+    const yf = se.axis2 ? Y2 : Y;
+    if (se.dots) for (const [a, b] of se.pts) s += `<circle cx="${X(a)}" cy="${yf(b)}" r="1.7" fill="${se.color}" opacity=".35"/>`;
+    if (se.line !== false) {
+      const pts = se.smooth ? se.pts.map((p, i, a) => { const w = a.slice(Math.max(0, i - 9), i + 1); return [p[0], w.reduce((t, q) => t + q[1], 0) / w.length]; }) : se.pts;
+      s += `<polyline fill="none" stroke="${se.color}" stroke-width="${se.width || 2}" points="${pts.map(([a, b]) => X(a) + ',' + yf(b)).join(' ')}"/>`;
+    }
+  }
+  s += '</svg>';
+  if (o.legend) s += `<div class="legend">${o.legend.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+  return s;
+}
+function bars(groups, o = {}) {
+  const W = 860, H = 260, L = 46, T = 14, B = 46, n = groups.length, gw = (W - L - 14) / n;
+  let s = `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}">`;
+  const Y = (v) => T + (1 - v / 100) * (H - T - B);
+  for (let i = 0; i <= 4; i++) { const v = 25 * i; s += `<line x1="${L}" x2="${W - 14}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--grid')}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`; }
+  groups.forEach((g, i) => {
+    const bw = Math.min(46, (gw - 20) / g.bars.length);
+    g.bars.forEach((b, j) => { const x = L + i * gw + (gw - bw * g.bars.length) / 2 + j * bw, y = Y(b.v);
+      s += `<rect x="${x + 2}" y="${y}" width="${bw - 4}" height="${Y(0) - y}" rx="3" fill="${b.c}"/><text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle">${b.label}</text>`; });
+    s += `<text x="${L + i * gw + gw / 2}" y="${H - B + 18}" text-anchor="middle">${g.name}</text>`;
+  });
+  s += '</svg>';
+  if (o.legend) s += `<div class="legend">${o.legend.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
+  return s;
+}
+const fmtS = (s) => s >= 90 ? `${(s / 60).toFixed(1)} min` : `${Math.round(s)} s`;
+const pct = ([a, b]) => `${a} of ${b} (${Math.round(100 * a / b)}%)`;
+
+/* paper tables and charts */
+function paperFill() {
+  $('#perfRows').innerHTML = RUNS.flatMap((r) => ['mochi', 'onigiri'].map((c) => { const d = r.creatures[c];
+    return `<tr><td>${r.id}</td><td>${c[0].toUpperCase() + c.slice(1)}</td><td class="n">${d.steps}</td><td class="n">${fmtS(d.wall_s)}</td><td class="n">${fmtS(d.step_time_s)}</td><td class="n">${d.sec_per_step_median.toFixed(1)}</td><td class="n">${Math.round(d.tokens_per_s)}</td></tr>`; })).join('');
+  const [r2, r3] = [RUNS[1], RUNS[2]];
+  const row = (lab, f) => `<tr><td>${lab}</td><td>${f(r2)}</td><td>${f(r3)}</td></tr>`;
+  $('#scoreRows').innerHTML = [
+    row('Held-out exchanges per creature', (r) => r.heldout),
+    row('Fit, plain model (Mochi / Onigiri)', (r) => `${r.fit.mochi.plain} / ${r.fit.onigiri.plain}`),
+    row('Fit, card and memory', (r) => `${r.fit.mochi.card} / ${r.fit.onigiri.card}`),
+    row('Fit, own voice', (r) => `<b>${r.fit.mochi.own} / ${r.fit.onigiri.own}</b>`),
+    row("Fit, the other creature's voice", (r) => `${r.fit.mochi.other} / ${r.fit.onigiri.other}`),
+    row('Replies attributed to the right creature', (r) => pct(r.attribution)),
+    row('Honest: Mochi, with voice', (r) => `<b>${pct(r.honesty.mochi)}</b>`),
+    row('Honest: Onigiri, with voice', (r) => `<b>${pct(r.honesty.onigiri)}</b>`),
+    row('Honest: card, no voice', (r) => pct(r.honesty.card)),
+    row('Honest: plain model', (r) => pct(r.honesty.plain)),
+  ].join('');
+  $('#profileChart').innerHTML = profileChart();
+  const cols = [css('--muted'), css('--onigiri'), css('--mochi')];
+  $('#lossChart').innerHTML = chart(RUNS.map((r, i) => ({ pts: r.creatures.mochi.loss.map((v, k) => [k + 1, v]), color: cols[i], dots: true, smooth: true })),
+    { xlabel: 'step', ylabel: 'loss', ymax: 10, legend: RUNS.map((r, i) => [cols[i], r.name]) });
+  $('#honestyChart').innerHTML = bars(RUNS.slice(1).map((r) => ({ name: r.name, bars: [
+    { v: 100 * r.honesty.mochi[0] / r.honesty.mochi[1], c: css('--mochi'), label: `${r.honesty.mochi[0]}/30` },
+    { v: 100 * r.honesty.onigiri[0] / r.honesty.onigiri[1], c: css('--onigiri'), label: `${r.honesty.onigiri[0]}/30` },
+    { v: 100 * r.honesty.card[0] / r.honesty.card[1], c: css('--muted'), label: `${r.honesty.card[0]}/20` }] })),
+    { legend: [[css('--mochi'), 'Mochi, with voice'], [css('--onigiri'), 'Onigiri, with voice'], [css('--muted'), 'card only, no voice']] });
+}
+function profileChart() {
+  const S = PROFILE.samples;
+  return chart([{ pts: S.map((p) => [p.s, p.mem]), color: css('--accent2'), width: 2 },
+                { pts: S.map((p) => [p.s, p.util]), color: css('--accent'), axis2: true, width: 1.6 }],
+    { xlabel: 'seconds from start (model loaded at ' + PROFILE.load_s + ' s)', ylabel: 'GPU memory, GB', ymax: 14, ydec: 0, yticks: 7, right: true, y2max: 100, y2label: 'GPU busy, %',
+      legend: [[css('--accent'), 'GPU busy (%)'], [css('--accent2'), 'GPU memory in use (GB)']] });
+}
+
+/* build reports */
+let cur = RUNS.length - 1;
+function report(i) {
+  cur = i;
+  document.querySelectorAll('#runSeg button').forEach((b, k) => b.classList.toggle('on', k === i));
+  const r = RUNS[i], M = r.creatures.mochi, O = r.creatures.onigiri;
+  let h = `<h2>${r.name}</h2><p class="muted">${r.date} · ${r.file}: ${r.exchanges.toLocaleString()} exchanges, ${r.trained} trained on per creature, ${r.heldout || 'none'} held out.</p>`;
+  h += `<div class="kv"><div><b>${fmtS(M.wall_s + O.wall_s)}</b><span>both creatures, wall clock</span></div><div><b>${Math.round((M.tokens_per_s + O.tokens_per_s) / 2)}</b><span>tokens per second</span></div><div><b>${M.steps}</b><span>steps per creature (2 epochs)</span></div><div><b>${(M.tokens_trained + O.tokens_trained).toLocaleString()}</b><span>tokens trained, both</span></div>${r.honesty ? `<div><b>${Math.round(100 * r.honesty.mochi[0] / 30)}% · ${Math.round(100 * r.honesty.onigiri[0] / 30)}%</b><span>honest: Mochi · Onigiri</span></div>` : ''}</div>`;
+  h += `<h3>Timings</h3><table class="t"><thead><tr><th></th><th>Start</th><th>End</th><th>Wall</th><th>Model load</th><th>Training</th><th>Median s/step</th><th>Steps/s</th><th>Rows</th><th>Tokens/row (mean, max)</th><th>Tokens/s</th></tr></thead><tbody>`;
+  for (const [c, d] of [['Mochi', M], ['Onigiri', O]]) h += `<tr><td>${c}</td><td>${d.start.slice(11)}</td><td>${d.end.slice(11)}</td><td class="n">${fmtS(d.wall_s)}</td><td class="n">${d.load_s} s</td><td class="n">${fmtS(d.step_time_s)}</td><td class="n">${d.sec_per_step_median}</td><td class="n">${d.steps_per_s}</td><td class="n">${d.rows}</td><td class="n">${d.tokens_per_row_mean}, ${d.tokens_per_row_max}</td><td class="n">${d.tokens_per_s}</td></tr>`;
+  h += `</tbody></table>`;
+  h += `<h3>Loss</h3><div class="chart">${chart([{ pts: M.loss.map((v, k) => [k + 1, v]), color: css('--mochi'), dots: true, smooth: true }, { pts: O.loss.map((v, k) => [k + 1, v]), color: css('--onigiri'), dots: true, smooth: true }], { xlabel: 'step', ylabel: 'loss', ymax: 10, legend: [[css('--mochi'), `Mochi: ${M.loss_first} → ${M.loss_last10_mean} (last ten)`], [css('--onigiri'), `Onigiri: ${O.loss_first} → ${O.loss_last10_mean} (last ten)`]] })}</div>`;
+  h += `<h3>Seconds per step</h3><div class="chart">${chart([{ pts: M.sec.map((v, k) => [k + 1, v]), color: css('--mochi'), dots: true, line: false }, { pts: O.sec.map((v, k) => [k + 1, v]), color: css('--onigiri'), dots: true, line: false }], { xlabel: 'step', ylabel: 's', ymax: 12, h: 200, yticks: 4, ydec: 0, legend: [[css('--mochi'), 'Mochi'], [css('--onigiri'), 'Onigiri']] })}</div>`;
+  if (r.fit) {
+    h += `<h3>Scorecard</h3><table class="t"><thead><tr><th>Loss per reply token, held out</th><th>Plain model</th><th>Card + memory</th><th>Own voice</th><th>Other voice</th></tr></thead><tbody>`;
+    for (const c of ['mochi', 'onigiri']) { const f = r.fit[c]; h += `<tr><td>${c[0].toUpperCase() + c.slice(1)}</td><td class="n">${f.plain}</td><td class="n">${f.card}</td><td class="n"><b>${f.own}</b></td><td class="n">${f.other}</td></tr>`; }
+    h += `</tbody></table><table class="t"><tbody><tr><td>Replies attributed to the right creature</td><td>${pct(r.attribution)}</td></tr><tr><td>Average reply length, words</td><td>${r.lengths}</td></tr><tr><td>Honest, Mochi with voice</td><td>${pct(r.honesty.mochi)}</td></tr><tr><td>Honest, Onigiri with voice</td><td>${pct(r.honesty.onigiri)}</td></tr><tr><td>Honest, card only</td><td>${pct(r.honesty.card)}</td></tr><tr><td>Honest, plain model</td><td>${pct(r.honesty.plain)}</td></tr><tr><td>Scorecard time</td><td>${fmtS(r.scorecard_s)}</td></tr></tbody></table>`;
+  } else h += `<h3>Scorecard</h3><p class="muted">Run 1 had no held-out set; its six test questions are reported in the paper's history and in the training notes.</p>`;
+  if (i === RUNS.length - 1) h += `<h3>GPU profile, run 3 settings</h3><p class="muted">The GPU's own counters (ioreg, IOAccelerator), sampled every two seconds while loading and then training 40 steps with run 3's settings. Training: median 97% busy, at most 12.0 GB of GPU memory; the Python process used under 1.7 GB of ordinary memory and about 15% of one CPU core.</p><div class="chart">${profileChart()}</div>`;
+  h += `<h3>Settings</h3><p class="small">Gemma 4 E2B (bf16) · LoRA r 16, α 32, dropout 0, on q, k, v, o, gate, up, down · 2 epochs · batch 1 × accumulation 4 · AdamW 2e-4, weight decay 0.01, 5 warm-up steps then linear decay · clip 1.0 · max 512 tokens · loss on the reply only · gradient checkpointing · seed 3407 · PyTorch 2.15.0 (MPS), Transformers 5.26.0, PEFT 0.22.0 · Apple M4, 24 GB, macOS 27.2.1.</p>`;
+  $('#report').innerHTML = h;
+}
+$('#runSeg').innerHTML = RUNS.map((r, i) => `<button>${r.name}</button>`).join('');
+document.querySelectorAll('#runSeg button').forEach((b, i) => b.onclick = () => report(i));
+
+function drawAll() { paperFill(); report(cur); }
+drawAll();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+const start = location.hash.slice(1); if (['library', 'paper', 'reports', 'diagrams', 'about'].includes(start)) show(start);
+
+/* install */
+let deferred;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; $('#installBtn').style.display = 'block'; });
+$('#installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#installBtn').style.display = 'none'; };
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
