@@ -21,6 +21,5 @@ An installable reader app from Computational Classnotes, modelled on Han Kitab a
 
 - The team's training text and the trained adapters are not in this repository and are not published.
 - © Computational Classnotes · CC BY-NC-SA 4.0.
-- The paper and app text were drafted with Claude and are not to be used as model training data.
 
 Last updated: 5 December 2026, 15:30 UTC
