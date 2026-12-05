@@ -3,7 +3,7 @@
    © Computational Classnotes · CC BY-NC-SA 4.0 */
 const VERSION = '__VERSION__';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
-  './apple-touch-icon.png', './favicon-32.png', './diagrams/pipeline.svg', './diagrams/lora.svg', './diagrams/answer.svg', './diagrams/setups.svg'];
+  './apple-touch-icon.png', './favicon-32.png', './diagrams/pipeline.svg', './diagrams/runtime.svg', './diagrams/lora.svg', './diagrams/answer.svg', './diagrams/setups.svg'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
