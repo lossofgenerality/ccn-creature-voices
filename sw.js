@@ -1,7 +1,7 @@
 /* Creature Voices service worker: keeps the app working offline.
    VERSION is set by tools/make_app.py from the app's content, so installed copies update by themselves.
    © Computational Classnotes · CC BY-NC-SA 4.0 */
-const VERSION = 'creaturevoices-72a07f53d5';
+const VERSION = 'creaturevoices-960693ac28';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './diagrams/pipeline.svg', './diagrams/runtime.svg', './diagrams/lora.svg', './diagrams/answer.svg', './diagrams/setups.svg'];
 self.addEventListener('install', (e) => {
